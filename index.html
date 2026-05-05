@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Riya Wallet— Smart Expense Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+ <!-- HERO BANNER -->
+<div id="heroScreen" class="screen active">
+  <div class="hero-bg">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow1"></div>
+    <div class="hero-glow2"></div>
+  </div>
+  <div class="hero-content">
+    <nav class="hero-nav">
+      <div class="hero-logo"><span>Riya</span>Wallet</div>
+      <div class="hero-nav-r">
+        <button class="btn-ghost" onclick="showScreen('login','signin')">Sign In</button>
+        <button class="btn-pill" onclick="showScreen('login','signup')">Get Started →</button>
+      </div>
+    </nav>
+    <div class="hero-main">
+      <div class="hero-badge"><span class="badge-dot"></span>SMART EXPENSE TRACKING · SRI LANKA</div>
+      <h1 class="hero-h1">Track Every<br><span class="grad">Rupee.</span> Grow<br>Every Day.</h1>
+      <p class="hero-sub">The simplest way to manage your income, expenses and budget — all in one beautiful dashboard. No complexity, just clarity.</p>
+      <div class="hero-cta">
+        <button class="btn-cta-out" onclick="demoLogin()">👀 Try Demo</button>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feat-card"><div class="feat-icon">📊</div><div class="feat-title">Visual Dashboard</div><div class="feat-desc">Donut charts and category breakdowns give you an instant picture of spending.</div></div>
+      <div class="feat-card"><div class="feat-icon">🎯</div><div class="feat-title">Budget Goals</div><div class="feat-desc">Set a monthly budget and track progress with color-coded real-time alerts.</div></div>
+      <div class="feat-card"><div class="feat-icon">💾</div><div class="feat-title">Auto Save</div><div class="feat-desc">Everything saves automatically to your browser. Your data is always there.</div></div>
+      <div class="feat-card"><div class="feat-icon">🏷️</div><div class="feat-title">Categories</div><div class="feat-desc">Organize by Food, Travel, Shopping and more for smarter insights.</div></div>
+      <div class="feat-card"><div class="feat-icon">📱</div><div class="feat-title">Responsive</div><div class="feat-desc">Works beautifully on your phone, tablet, or desktop browser.</div></div>
+      <div class="feat-card"><div class="feat-icon">🔒</div><div class="feat-title">Multi-User Login</div><div class="feat-desc">Create your own account. Each user's data is private and secure.</div></div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-num">100%</div><div class="stat-lbl">Free Forever</div></div>
+      <div class="stat-box"><div class="stat-num">0</div><div class="stat-lbl">Ads or Trackers</div></div>
+      <div class="stat-box"><div class="stat-num">Rs.</div><div class="stat-lbl">Sri Lankan Currency</div></div>
+    </div>
+  </div>
+</div>
+
+ <!-- LOGIN SITE -->
+<div id="loginScreen" class="screen">
+  <div class="login-bg"><div class="login-glow"></div></div>
+  <div class="login-box">
+    <div class="login-card">
+      <div class="lcard-logo"><span>Riya</span>Wallet</div>
+      <div class="lcard-tag">Your personal finance tracker</div>
+      <!-- sign in -->
+      <div id="viewSignin">
+        <div class="lcard-title">Welcome back 👋</div>
+        <div class="lcard-sub">Sign in to your account</div>
+        <div class="auth-err" id="siErr"></div>
+        <div class="lfield"><label>Username</label><input class="linput" id="siUser" type="text" placeholder="Enter username" autocomplete="off"/></div>
+        <div class="lfield"><label>Password</label><input class="linput" id="siPass" type="password" placeholder="Enter password"/></div>
+        <button class="btn-login" onclick="doSignIn()">Sign In →</button>
+        <div class="divider-or">or</div>
+        <button class="demo-btn" onclick="demoLogin()">⚡ Continue with Demo Account</button>
+        <div class="auth-hint">No account? <b onclick="toggleView('signup')">Sign Up</b></div>
+      </div>
+
+      <!-- Sign Up -->
+      <div id="viewSignup" style="display:none">
+        <div class="lcard-title">Create Account ✨</div>
+        <div class="lcard-sub">Start tracking in seconds</div>
+        <div class="auth-err" id="suErr"></div>
+        <div class="lfield"><label>Username</label><input class="linput" id="suUser" type="text" placeholder="Choose a username" autocomplete="off"/></div>
+        <div class="lfield"><label>Password</label><input class="linput" id="suPass" type="password" placeholder="Create a password (min 4 chars)"/></div>
+        <div class="lfield"><label>Confirm Password</label><input class="linput" id="suPass2" type="password" placeholder="Repeat password"/></div>
+        <button class="btn-login" onclick="doSignUp()">Create Account →</button>
+        <div class="divider-or">or</div>
+        <button class="demo-btn" onclick="demoLogin()">⚡ Continue with Demo Account</button>
+        <div class="auth-hint">Have an account? <b onclick="toggleView('signin')">Sign In</b></div>
+      </div>
+
+      <a class="login-back" onclick="showScreen('hero')">← Back to Home</a>
+    </div>
+  </div>
+</div>
+
+<!-- INSIDE OF APP PAGE -->
+<div id="appScreen" class="screen">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="app-logo"><span>Riya</span>Wallet</div>
+      <div class="app-tabs">
+        <button class="app-tab active" onclick="switchTab('dashboard')" id="tab-dashboard">📊 <span>Dashboard</span></button>
+        <button class="app-tab" onclick="switchTab('add')" id="tab-add">➕ <span>Add</span></button>
+        <button class="app-tab" onclick="switchTab('history')" id="tab-history">📋 <span>History</span></button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="user-chip">
+          <div class="user-av" id="userAv">U</div>
+          <span id="userName">User</span>
+        </div>
+        <button class="btn-logout" onclick="doLogout()">Sign out</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-main">
+
+    <!-- DASHBOARD -->
+    <div class="app-page active" id="page-dashboard">
+      <div class="dash-top">
+        <div class="bal-card">
+          <div class="bal-lbl">Current Balance</div>
+          <div class="bal-num neu" id="balDisplay">Rs. 0.00</div>
+          <div class="bal-row">
+            <div class="bal-mini bmi"><div class="bm-lbl">Income</div><div class="bm-val" id="incDisplay">Rs. 0.00</div></div>
+            <div class="bal-mini bme"><div class="bm-lbl">Expenses</div><div class="bm-val" id="expDisplay">Rs. 0.00</div></div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="card-head"><div class="card-title">Spending by Category</div></div>
+          <div class="chart-inner">
+            <div class="donut-wrap">
+              <svg width="120" height="120" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="48" fill="none" stroke="#1d2029" stroke-width="18"/>
+                <g id="donutArcs"></g>
+              </svg>
+              <div class="donut-center">
+                <div class="donut-val" id="donutTotal">Rs. 0</div>
+                <div class="donut-lbl">Expenses</div>
+              </div>
+            </div>
+            <div class="legend" id="donutLegend"><div style="font-size:0.78rem;color:var(--text-muted)">No expense data yet</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="budget-card">
+        <div class="budget-top"><div class="budget-lbl">Monthly Budget</div><div class="bpct ok" id="budgBadge">0%</div></div>
+        <div class="prog-track"><div class="prog-fill ok" id="progFill" style="width:0%"></div></div>
+        <div class="prog-info"><span id="progSpent">Rs. 0.00 spent</span><span id="progBudget">Budget: Rs. 0.00 — set in Add tab</span></div>
+      </div>
+
+      <div class="sec-div"><span>Category Breakdown</span></div>
+      <div class="cat-grid" id="catGrid">
+        <div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--text-muted);font-size:0.85rem">Add expense transactions to see category breakdown.</div>
+      </div>
+    </div>
+
+    <!-- ADD -->
+    <div class="app-page" id="page-add">
+      <div class="add-wrap">
+        <div class="add-card">
+          <div class="add-card-title">New Transaction</div>
+          <div class="field"><label>Description</label><input type="text" id="txDesc" placeholder="e.g. Salary, Groceries, Rent…" maxlength="50" autocomplete="off"/></div>
+          <div class="form-2col">
+            <div class="field"><label>Amount (Rs.)</label><input type="number" id="txAmount" placeholder="0.00" step="0.01" min="0"/></div>
+            <div class="field"><label>Category</label>
+              <select id="txCat">
+                <option value="General">📦 General</option>
+                <option value="Food">🍛 Food</option>
+                <option value="Shopping">🛍️ Shopping</option>
+                <option value="Transport">🚌 Transport</option>
+                <option value="Health">❤️ Health</option>
+                <option value="Entertainment">🎬 Entertainment</option>
+                <option value="Bills">💸 Bills</option>
+                <option value="Salary">💼 Salary</option>
+                <option value="Other">✨ Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label>Type</label>
+            <div class="type-tog">
+              <input type="radio" name="txType" id="tInc" value="income" checked/><label for="tInc">↑ Income</label>
+              <input type="radio" name="txType" id="tExp" value="expense"/><label for="tExp">↓ Expense</label>
+            </div>
+          </div>
+          <button class="btn-submit" id="addBtn">Add Transaction</button>
+        </div>
+
+        <div class="add-card">
+          <div class="add-card-title">Set Monthly Budget</div>
+          <div class="budget-row">
+            <div class="field"><label>Budget Amount (Rs.)</label><input type="number" id="budgetInput" placeholder="e.g. 50000" min="0"/></div>
+            <button class="btn-set" id="setBudgetBtn">Set Budget</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="app-page" id="page-history">
+      <div class="hist-top">
+        <div class="hist-title">Transaction History</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="filter-row">
+            <button class="ftab active" onclick="setFilter('all',this)">All</button>
+            <button class="ftab" onclick="setFilter('income',this)">Income</button>
+            <button class="ftab" onclick="setFilter('expense',this)">Expense</button>
+          </div>
+          <button class="btn-clear" id="clearBtn">Clear All</button>
+        </div>
+      </div>
+      <div class="tx-list" id="txList"></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="toast-dot" id="toastDot"></span><span id="toastMsg">Done!</span></div>
+<script src="script.js"></script>
+</body>
+</html>
